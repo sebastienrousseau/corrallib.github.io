@@ -20,6 +20,7 @@ build:
 	python3 scripts/anchor_headings.py docs
 	python3 scripts/post-build.py
 	python3 scripts/og_images.py
+	python3 scripts/prune-output.py docs
 	ssg audit -o docs -f ssg.toml --skip-network
 	python3 scripts/check-seo.py docs https://corrallib.com
 
