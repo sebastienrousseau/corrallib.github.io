@@ -19,6 +19,9 @@ tagged and are recorded in pull requests #1 to #5.
 - The light/dark control is the 44px round button every ssg-themes
   theme uses, and the "Docs" and "FAQ" top-bar links are at least 44px
   wide (WCAG 2.5.5); they were 37 and 30px.
+- Brackets in highlighted code no longer take the page sections'
+  vertical padding; their boxes covered nearby tokens, which axe could
+  not then measure.
 - `VERSION` moves to 0.0.57, in lockstep with corralctl 0.0.57.
 
 ### Added
