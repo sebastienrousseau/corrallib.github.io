@@ -1680,6 +1680,37 @@
 }
 
 /* ---------------------------------------------------------------------
+   Wide colour (Display P3).
+
+   Only the chromatic tokens are restated, and only where the display can
+   show more. Each keeps its luminance and gains about a fifth more
+   chroma, so contrast is unchanged: scripts/contrast.py in ssg-themes
+   checks these values against the same thresholds as the sRGB ones.
+   --------------------------------------------------------------------- */
+@media (color-gamut: p3) {
+  :root,
+  :root[data-theme="light"] {
+    --accent: color(display-p3 0.6074 0.0573 0.2095);
+    --accent-hover: color(display-p3 0.5194 0.0649 0.2072);
+    --focus: color(display-p3 0.7261 0.0519 0.2122);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --accent: color(display-p3 0.9765 0.6412 0.6798);
+      --accent-hover: color(display-p3 0.9864 0.8030 0.8245);
+      --focus: color(display-p3 0.9636 0.4391 0.5089);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --accent: color(display-p3 0.9765 0.6412 0.6798);
+    --accent-hover: color(display-p3 0.9864 0.8030 0.8245);
+    --focus: color(display-p3 0.9636 0.4391 0.5089);
+  }
+}
+
+/* ---------------------------------------------------------------------
    Print.
 
    A sticky header and a fixed search trigger repeat on every sheet, and
