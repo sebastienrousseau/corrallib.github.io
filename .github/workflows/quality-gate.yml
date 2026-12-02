@@ -51,7 +51,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
-      THEME_SHA: "543b54168a7ee0d1d7e9dda43d386067d7c9fb55"
+      THEME_SHA: "c5dab1a86a6295f8809378193ee92cb22a0832b1"
     steps:
       - name: Checkout Code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

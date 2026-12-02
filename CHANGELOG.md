@@ -16,6 +16,9 @@ tagged and are recorded in pull requests #1 to #5.
   workflows pin the 0.0.77 archive by SHA-256.
 - Wide-gamut screens get Display P3 accent and focus colours at
   unchanged luminance, from the theme. Contrast ratios are unchanged.
+- The light/dark control is the 44px round button every ssg-themes
+  theme uses, and the "Docs" and "FAQ" top-bar links are at least 44px
+  wide (WCAG 2.5.5); they were 37 and 30px.
 - `VERSION` moves to 0.0.57, in lockstep with corralctl 0.0.57.
 
 ### Added
