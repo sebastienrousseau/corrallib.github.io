@@ -3,3 +3,4 @@ _build/
 /docs/
 /public/
 node_modules/
+.wrangler/
