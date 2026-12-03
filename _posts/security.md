@@ -70,4 +70,4 @@ These results come from the services themselves, read on 25 October 2026:
 
 Privately, never in a public issue: follow
 [SECURITY.md](https://github.com/sebastienrousseau/corralctl/security/policy)
-in the repository. For this website, write to sebastian.rousseau@gmail.com.
+in the repository. For this website, use [GitHub private reporting](https://github.com/sebastienrousseau/corrallib.github.io/security/advisories/new).
