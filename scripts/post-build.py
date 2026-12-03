@@ -7,7 +7,7 @@
 - Replaces the dev-server origin ssg leaves in some links with base_url.
 - Writes one sitemap.xml for the whole site, dated by the last commit,
   so a rebuild of the same commit produces the same file.
-- Writes CNAME and llms.txt, and copies robots.txt, .well-known/,
+- Writes llms.txt, and copies robots.txt, .well-known/,
   static/ (site files such as a logo) and 404.html into the output.
 - Fails the build unless ssg's own 10-pillar quality gate passed 10/10.
 """
@@ -122,12 +122,11 @@ def main() -> None:
     shutil.copytree(".well-known", OUT / ".well-known", dirs_exist_ok=True)
     if Path("static").is_dir():
         shutil.copytree("static", OUT, dirs_exist_ok=True)
-    # GitHub Pages serves /404.html for a missing page; every link in it
-    # is root-relative, so a copy of the built 404 page works there.
+    # The Worker serves /404.html for a missing page (not_found_handling
+    # in wrangler.jsonc); every link in it is root-relative, so a copy of
+    # the built 404 page works at any depth.
     if (OUT / "404" / "index.html").is_file():
         shutil.copy2(OUT / "404" / "index.html", OUT / "404.html")
-    domain = BASE.split("://", 1)[1]
-    (OUT / "CNAME").write_text(domain + "\n", encoding="utf-8")
     pages = "".join(f"- [{t}]({u})\n" for u, t in entries)
     (OUT / "llms.txt").write_text(
         f"# {CONFIG['site_name']}\n\n> {CONFIG['site_description']}\n\n## Pages\n\n{pages}", encoding="utf-8"

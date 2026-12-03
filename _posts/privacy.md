@@ -22,9 +22,9 @@ local storage so the next page uses it. No cookies are set by the site.
 
 ## Who hosts it?
 
-The site is served by GitHub Pages behind Cloudflare. Both process the
-technical data any web request carries, such as your IP address, under their
-own privacy policies.
+The site is served by Cloudflare Workers. Cloudflare processes the technical
+data any web request carries, such as your IP address, under its own privacy
+policy.
 
 ## What about analytics?
 
