@@ -6,7 +6,8 @@
   manifest.json into every page directory as well as the root; pages
   link only the root copies, so the nested ones are removed, and the
   news sitemap (which lists every page, the 404 page included, as news)
-  is removed everywhere.
+  is removed everywhere. So is the empty CNAME ssg writes, a file
+  only GitHub Pages read.
 - The 404 page is published only as the root 404.html, marked noindex,
   so /404/ is not a 200 page that search engines report as a soft 404,
   and its item is dropped from the RSS, Atom and JSON feeds.
@@ -24,7 +25,7 @@ import sys
 from pathlib import Path
 
 NESTED_COPIES = ("sitemap.xml", "rss.xml", "news-sitemap.xml", "robots.txt", "manifest.json")
-DROPPED = ("news-sitemap.xml",)
+DROPPED = ("news-sitemap.xml", "CNAME")
 NOT_FOUND = "404"
 INDEXNOW_KEY = "b08b722a4fe07d4b4649b4969f9c87ae"
 ROBOTS_META = re.compile(r'<meta name="robots" content="[^"]*">')

@@ -20,7 +20,7 @@ ai_plugin = true
 [agents.mcp]
 enabled = true
 
-# Security headers for hosts that read `_headers`. GitHub Pages ignores the
-# file; it is kept so the same build deploys elsewhere with the headers.
+# Security headers in `_headers`, which Cloudflare Workers static assets
+# apply to every response (wrangler.jsonc serves docs/).
 [edge_headers]
 targets = ["netlify", "cloudflare"]
