@@ -5,6 +5,20 @@ based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The site
 ships in lockstep with corralctl; iterations before 0.0.55 were never
 tagged and are recorded in pull requests #1 to #5.
 
+## [Unreleased]
+
+### Removed
+
+- `pages.yml` and the `CNAME` file: corrallib.com is served by Cloudflare
+  Workers since 0.0.57, so GitHub Pages no longer deploys, and the build
+  no longer publishes `/CNAME`, a file only GitHub Pages read.
+
+### Changed
+
+- The privacy page names Cloudflare as the site's host, and the "Made
+  with SSG" page says it is deployed to Cloudflare Workers; both still
+  said GitHub Pages.
+
 ## [0.0.57]
 
 ### Changed
@@ -22,6 +36,14 @@ tagged and are recorded in pull requests #1 to #5.
 - Brackets in highlighted code no longer take the page sections'
   vertical padding; their boxes covered nearby tokens, which axe could
   not then measure.
+- corrallib.com is served by Cloudflare Workers static assets, deployed
+  by `deploy-cloudflare.yml` (`feat/` branches to a workers.dev preview),
+  with IndexNow notified on each production deploy. `_headers` now
+  applies: the security headers GitHub Pages ignored are sent, `/404/`
+  answers 404 and `/about` redirects to `/about/`.
+- The build drops the sitemap, feed, robots and manifest copies ssg
+  writes into every directory, and publishes the 404 page only at
+  `/404.html`, marked noindex and kept out of the feeds.
 - `VERSION` moves to 0.0.57, in lockstep with corralctl 0.0.57.
 
 ### Added
