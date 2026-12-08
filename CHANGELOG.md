@@ -7,6 +7,13 @@ tagged and are recorded in pull requests #1 to #5.
 
 ## [Unreleased]
 
+## [0.0.63] - 2026-12-08
+
+### Changed
+
+- `VERSION` moves to 0.0.63, in lockstep with corralctl 0.0.63, which
+  changes no command or flag the site describes.
+
 ## [0.0.62] - 2026-12-08
 
 ### Changed
