@@ -154,8 +154,10 @@ branch and tag in one round trip.
 corralctl sync --to gitlab --to gitea@https://git.example.com --dry-run
 ```
 
-Branches are never force-pushed: a destination that has moved on is refused
-and reported. Two local repositories with the same name, a push back to a
+By default branches are never force-pushed: a destination that has moved on
+is refused and reported. `--exact` makes the destination a replica instead,
+forcing branches as well as tags and naming every ref it overwrote, and
+`--verify` checks afterwards that every branch and tag matches. Two local repositories with the same name, a push back to a
 repository's own origin, and a destination with the other visibility are all
 refused rather than guessed at. Results come as text, JSON or NDJSON, and the
 exit code is non-zero if any repository failed.

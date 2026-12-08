@@ -7,6 +7,8 @@ tagged and are recorded in pull requests #1 to #5.
 
 ## [Unreleased]
 
+## [0.0.61] - 2026-12-08
+
 ### Removed
 
 - `pages.yml` and the `CNAME` file: corrallib.com is served by Cloudflare
@@ -18,6 +20,11 @@ tagged and are recorded in pull requests #1 to #5.
 
 ### Changed
 
+- The features page describes `corralctl sync --exact` and `--verify`
+  (corralctl 0.0.61): "branches are never force-pushed" is now the
+  default, not a promise `--exact` would break.
+- `VERSION` moves to 0.0.61, in lockstep with corralctl 0.0.61. The
+  site did not ship with corralctl 0.0.58 to 0.0.60.
 - The layouts come from the renamed, brand-free `fleet` theme
   (formerly `corrallib`) in ssg-themes.github.io. The product copy the
   old layouts printed now lives in each page's front matter, so the
