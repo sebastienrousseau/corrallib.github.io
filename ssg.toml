@@ -11,14 +11,16 @@ content_dir = "_posts"
 template_dir = "_layouts"
 output_dir = "docs"
 
-# Agentic discovery: /agents.txt, /.well-known/ai-plugin.json and
-# /.well-known/mcp.json. Permissive, because the site exists to be read.
+# Agentic discovery: /agents.txt, permissive because the site exists to
+# be read. No /.well-known/ai-plugin.json or mcp.json: they would name an
+# OpenAPI file, an HTTP MCP endpoint and a mailbox the site does not have
+# (corralctl's MCP server runs locally, over stdio).
 [agents]
 agents_txt = true
-ai_plugin = true
+ai_plugin = false
 
 [agents.mcp]
-enabled = true
+enabled = false
 
 # Security headers in `_headers`, which Cloudflare Workers static assets
 # apply to every response (wrangler.jsonc serves docs/).

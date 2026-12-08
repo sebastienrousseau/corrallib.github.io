@@ -12,6 +12,9 @@ tagged and are recorded in pull requests #1 to #5.
 - `pages.yml` and the `CNAME` file: corrallib.com is served by Cloudflare
   Workers since 0.0.57, so GitHub Pages no longer deploys, and the build
   no longer publishes `/CNAME`, a file only GitHub Pages read.
+- `/.well-known/ai-plugin.json` and `mcp.json`: they named an OpenAPI
+  file and an HTTP MCP endpoint the site does not have, and
+  support@corrallib.com, a mailbox on a domain with a null MX.
 
 ### Changed
 
