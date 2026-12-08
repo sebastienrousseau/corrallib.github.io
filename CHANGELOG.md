@@ -18,6 +18,10 @@ tagged and are recorded in pull requests #1 to #5.
 
 ### Changed
 
+- The layouts come from the renamed, brand-free `fleet` theme
+  (formerly `corrallib`) in ssg-themes.github.io. The product copy the
+  old layouts printed now lives in each page's front matter, so the
+  pages render as before.
 - The privacy page names Cloudflare as the site's host, and the "Made
   with SSG" page says it is deployed to Cloudflare Workers; both still
   said GitHub Pages.
