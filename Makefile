@@ -7,7 +7,7 @@ help:
 	@echo "make build  - build the site into docs/ and run every check"
 	@echo "make serve  - build, then serve docs/ on http://127.0.0.1:8000"
 	@echo "make screenshot - render static/images/screenshot.png from the build"
-	@echo "make theme-sync THEME_DIR=<ssg-themes>/themes/corrallib - copy _layouts/ from the theme"
+	@echo "make theme-sync THEME_DIR=<ssg-themes>/themes/fleet - copy _layouts/ from the theme"
 	@echo "make clean  - remove build output"
 
 # contrast.py gates the colour tokens (WCAG AAA text, 3:1 UI); ssg's own
@@ -30,7 +30,7 @@ serve: build
 screenshot: build
 	scripts/screenshot.sh
 
-# The layouts come from the corrallib theme in ssg-themes.github.io; CI
+# The layouts come from the fleet theme in ssg-themes.github.io; CI
 # fails when _layouts/ differs from the theme at its pinned commit.
 theme-sync:
 	@test -d "$(THEME_DIR)/_layouts" || { echo "theme not found at $(THEME_DIR) (set THEME_DIR)"; exit 1; }
