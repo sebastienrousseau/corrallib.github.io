@@ -7,6 +7,14 @@ tagged and are recorded in pull requests #1 to #5.
 
 ## [Unreleased]
 
+## [0.0.66] - 2026-12-09
+
+### Changed
+
+- `VERSION` moves to 0.0.66, in lockstep with corralctl 0.0.66, which
+  makes `sync --dry-run` read each destination and changes no command or
+  flag the site describes.
+
 ## [0.0.65] - 2026-12-09
 
 ### Changed
