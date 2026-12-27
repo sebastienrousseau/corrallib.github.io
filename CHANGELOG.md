@@ -23,7 +23,7 @@ There was no 0.0.67 of this site; it goes from 0.0.66 to 0.0.68.
 ### Changed
 
 - The layouts are the CLI theme from ssg-themes v0.0.9 (it was called
-  Fleet), and the home page uses its command-line design with real
+  Fleet) plus its top bar fix for sites in one language, and the home page uses its command-line design with real
   terminal output. `make theme-sync` and CI name `themes/cli`.
 - The performance page shows the figures corralctl now publishes, in place
   of two older ones that its repository no longer supports.
