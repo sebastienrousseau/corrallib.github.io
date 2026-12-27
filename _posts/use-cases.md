@@ -5,8 +5,8 @@ title: "Use cases: many repositories, AI agents, forge migration and unattended 
 description: "Four jobs corralctl does: keeping hundreds of repositories cloned and current, giving AI coding agents the whole workspace, mirroring between forges, and running syncs from cron or systemd."
 keywords: "clone all github repositories, manage many git repositories, MCP for coding agents, migrate github to gitlab, git sync cron"
 author: "Sebastien Rousseau"
-date: "2026-10-25"
-news_publication_date: "2026-10-25"
+date: "2026-12-27"
+news_publication_date: "2026-12-27"
 layout: "page"
 language: "en-GB"
 schema: "page"
@@ -25,7 +25,7 @@ app_os: "macOS, Linux, Windows"
 app_language: "Go"
 repo_url: "https://github.com/sebastienrousseau/corralctl"
 download_url: "https://github.com/sebastienrousseau/corralctl/releases/latest"
-docs_url: "https://doc.corrallib.com/"
+docs_url: "https://docs.corrallib.com/"
 app_license_url: "https://www.gnu.org/licenses/gpl-3.0.html"
 author_type: "Person"
 author_name: "Sebastien Rousseau"
@@ -95,6 +95,11 @@ copyright_url: "https://sebastienrousseau.com/"
 copyright_holder: "Sebastien Rousseau"
 licence_note: "corralctl is free software under the GNU General Public License v3.0."
 footer_tagline: "Made with ❤️ in London."
+nav_install_label: "Install"
+nav_install_href: "getting-started/#install"
+slug_made_with: "made-with-ssg/"
+logo_url: "/logo.svg"
+app_price_currency: "GBP"
 ---
 <h2 id="many-repositories">Keeping hundreds of repositories cloned and current</h2>
 
@@ -102,7 +107,10 @@ If you own or work across hundreds of repositories, the hard part is not
 cloning them once but keeping the copies right. `corralctl clone <owner>`
 clones what is missing, pulls what changed and skips the rest, so a daily run
 is cheap. `--concurrency` raises the number of workers, and `--languages`,
-`--visibility` and `--include-forks` narrow what is fetched.
+`--visibility` and `--include-forks` narrow what is fetched. If the
+repositories belong to several accounts or organisations,
+[`--layout by-owner`](/features/#several-owners-or-forges) gives each its own
+directory.
 
 <h2 id="ai-coding-agents">Giving an AI coding agent the whole workspace</h2>
 
@@ -111,7 +119,8 @@ A coding agent usually sees the one repository it was opened in.
 Protocol, so the agent can ask which repository declares a symbol, search
 code across all of them, and read a repository's shape before opening files.
 It is read-only unless you opt in, and deletion asks a person to approve each
-clone. See the [MCP server page](/mcp-server/).
+clone. Agents working at the same time can each have
+[their own checkout](/features/#separate-checkouts-for-agents). See the [MCP server page](/mcp-server/).
 
 <h2 id="moving-between-forges">Moving or mirroring between forges</h2>
 

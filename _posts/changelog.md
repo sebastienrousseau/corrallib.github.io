@@ -5,15 +5,15 @@ title: "Changelog: recent corralctl releases | Corral"
 description: "What changed in the latest corralctl releases, with links to the full changelog and the signed release artefacts."
 keywords: "corralctl changelog, corralctl releases, corralctl version history"
 author: "Sebastien Rousseau"
-date: "2026-10-25"
-news_publication_date: "2026-10-25"
+date: "2026-12-27"
+news_publication_date: "2026-12-27"
 layout: "page"
 language: "en-GB"
 schema: "page"
 changefreq: "monthly"
 eyebrow: "Changelog"
-headline: "corralctl releases up to 25 October 2026"
-lead: "The four newest releases on 25 October 2026. Newer ones, and the full history of every change, are in CHANGELOG.md and on the releases page."
+headline: "corralctl releases up to 27 December 2026"
+lead: "The five newest releases on 27 December 2026. Newer ones, and the full history of every change, are in CHANGELOG.md and on the releases page."
 brand_name: "Corral"
 form_origin: "https://formspree.io"
 app_id: "corralctl"
@@ -24,7 +24,7 @@ app_os: "macOS, Linux, Windows"
 app_language: "Go"
 repo_url: "https://github.com/sebastienrousseau/corralctl"
 download_url: "https://github.com/sebastienrousseau/corralctl/releases/latest"
-docs_url: "https://doc.corrallib.com/"
+docs_url: "https://docs.corrallib.com/"
 app_license_url: "https://www.gnu.org/licenses/gpl-3.0.html"
 author_type: "Person"
 author_name: "Sebastien Rousseau"
@@ -94,25 +94,68 @@ copyright_url: "https://sebastienrousseau.com/"
 copyright_holder: "Sebastien Rousseau"
 licence_note: "corralctl is free software under the GNU General Public License v3.0."
 footer_tagline: "Made with ❤️ in London."
+nav_install_label: "Install"
+nav_install_href: "getting-started/#install"
+slug_made_with: "made-with-ssg/"
+logo_url: "/logo.svg"
+app_price_currency: "GBP"
+docs_nav: "true"
+cur_changelog: "true"
+crumb_label: "Changelog"
+edit_url: "https://github.com/sebastienrousseau/corrallib.github.io/edit/main/_posts/changelog.md"
+issue_url: "https://github.com/sebastienrousseau/corrallib.github.io/issues/new"
+prev_href: "mcp-server/"
+prev_label: "MCP server"
+nav_changelog: "true"
 ---
-## 0.0.52, 13 October 2026
+## 0.0.68, 27 December 2026
 
-- `corralctl doctor --exclude` skips large, vendored or unmanaged trees by
-  name, relative path or glob.
-- `corralctl doctor --timeout` sets a per-repository deadline (30 seconds by
-  default), so one slow repository cannot stall a workspace audit.
+**Upgrade to this release from any earlier version.** It closes a way past the
+check that stops a program named in a clone's own git configuration from
+running. The [security page](/security/#which-version-should-i-run) explains
+who is affected.
 
-## 0.0.51, 12 October 2026
+New:
 
-Dependency and toolchain maintenance.
+- `corralctl init` checks credentials, previews the first run and prints how to
+  connect a coding agent.
+- `--layout by-owner` and `by-forge` make room for several owners or forges,
+  and `corralctl migrate` moves an existing workspace.
+- `corralctl worktree create --isolation shared` makes a checkout with its own
+  hooks, configuration, branches and stash.
+- `--workspace-manifest` writes a list of the workspace for agents.
+- The MCP server supports Tasks, so a long clone can be followed and cancelled.
+- Lean 4 proofs of the decisions that protect your work.
 
-## 0.0.50, 11 October 2026
+Changed:
 
-Documentation and operational manual completeness.
+- A run that would bring a second owner or forge into the default layout is
+  refused, and names the `migrate` command that makes room for it.
+- `prune` now sees unsaved work in a clone's worktrees, and gitignored files
+  such as `.env`.
 
-## 0.0.49, 11 October 2026
+Coming later: `--blobless` becomes the default for new clones. Pass
+`--full-clone` to keep every file on disk.
 
-A concurrency race in the test suites fixed.
+## 0.0.67, 20 December 2026
+
+- A linked Git worktree is no longer taken for a second clone, which had stopped
+  its repository from syncing.
+- Moving a clone no longer breaks its linked worktrees.
+
+## 0.0.66, 9 December 2026
+
+- `corralctl sync --dry-run` reads each destination, so it reports the same
+  refusals a real run would.
+
+## 0.0.65, 9 December 2026
+
+- `corralctl sync` no longer skips a repository whose default branch was renamed
+  on the forge.
+
+## 0.0.64, 9 December 2026
+
+- `corralctl worktree prune` and its MCP tool leave ordinary worktrees alone.
 
 ## Full history
 

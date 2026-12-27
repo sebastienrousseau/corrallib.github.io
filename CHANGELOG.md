@@ -7,6 +7,37 @@ tagged and are recorded in pull requests #1 to #5.
 
 ## [Unreleased]
 
+## [0.0.68] - 2026-12-27
+
+There was no 0.0.67 of this site; it goes from 0.0.66 to 0.0.68.
+
+### Added
+
+- Pages describe what corralctl 0.0.68 adds: `init`, `migrate`, the
+  `by-owner` and `by-forge` layouts, shared clones for agents,
+  `--workspace-manifest`, `--full-clone`, `deps` and MCP Tasks.
+- The security page says which version to run and links to the advisory.
+- Documentation pages have a section menu, breadcrumbs and previous and
+  next links.
+
+### Changed
+
+- The layouts are the CLI theme from ssg-themes v0.0.9 (it was called
+  Fleet), and the home page uses its command-line design with real
+  terminal output. `make theme-sync` and CI name `themes/cli`.
+- The performance page shows the figures corralctl now publishes, in place
+  of two older ones that its repository no longer supports.
+- Release dates, stars and the Scorecard result were read again on
+  27 December 2026.
+
+### Fixed
+
+- The MCP server has 11 read-only tools and 18 in all, not 9 and 13, and
+  indexes 11 languages, not 5.
+- The sync record is `.git/corral-state.json`; the release SBOMs are SPDX;
+  the default for `--concurrency` is 4 to 8; corralctl needs git 2.31.
+- Links to the user manual go to docs.corrallib.com.
+
 ## [0.0.66] - 2026-12-09
 
 ### Changed

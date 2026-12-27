@@ -5,15 +5,15 @@ title: "Corral compared with ghorg, ghq, mani, gita, git-xargs and multi-gitter 
 description: "How corralctl compares with ghorg, ghq, mani, gita, git-xargs and multi-gitter: what each tool does, its licence and latest release, and when each is the better choice."
 keywords: "corralctl vs ghorg, ghorg alternative, ghq alternative, mani vs gita, clone all repositories tools, multi-repo tools comparison"
 author: "Sebastien Rousseau"
-date: "2026-10-25"
-news_publication_date: "2026-10-25"
+date: "2026-12-27"
+news_publication_date: "2026-12-27"
 layout: "page"
 language: "en-GB"
 schema: "page"
 changefreq: "monthly"
 eyebrow: "Compare"
 headline: "Corral compared with other multi-repository tools"
-lead: "Six open-source tools work across many repositories. They do different jobs, and for some jobs another tool is the better choice. Facts below are from each project's README and GitHub, read on 25 October 2026."
+lead: "Six open-source tools work across many repositories. They do different jobs, and for some jobs another tool is the better choice. Releases and stars were read from GitHub on 27 December 2026; the other tools' features come from their READMEs as read on 25 October 2026."
 nav_compare: "true"
 brand_name: "Corral"
 form_origin: "https://formspree.io"
@@ -25,7 +25,7 @@ app_os: "macOS, Linux, Windows"
 app_language: "Go"
 repo_url: "https://github.com/sebastienrousseau/corralctl"
 download_url: "https://github.com/sebastienrousseau/corralctl/releases/latest"
-docs_url: "https://doc.corrallib.com/"
+docs_url: "https://docs.corrallib.com/"
 app_license_url: "https://www.gnu.org/licenses/gpl-3.0.html"
 author_type: "Person"
 author_name: "Sebastien Rousseau"
@@ -95,6 +95,11 @@ copyright_url: "https://sebastienrousseau.com/"
 copyright_holder: "Sebastien Rousseau"
 licence_note: "corralctl is free software under the GNU General Public License v3.0."
 footer_tagline: "Made with ❤️ in London."
+nav_install_label: "Install"
+nav_install_href: "getting-started/#install"
+slug_made_with: "made-with-ssg/"
+logo_url: "/logo.svg"
+app_price_currency: "GBP"
 ---
 ## Key facts about corralctl
 
@@ -103,12 +108,12 @@ footer_tagline: "Made with ❤️ in London."
 | Repository | [sebastienrousseau/corralctl](https://github.com/sebastienrousseau/corralctl) |
 | Language | Go, with no C dependencies |
 | Licence | GPL-3.0 |
-| Latest release | 0.0.52, 13 October 2026 |
+| Latest release | 0.0.68, 27 December 2026 |
 | Forges it lists from | GitHub, GitLab, Gitea, Forgejo, Codeberg, Bitbucket |
 | Platforms | macOS, Linux; Windows binaries, less tested |
 | Install | mise, Homebrew, AUR, Nix, `go install`, `.deb`/`.rpm` |
 | MCP server | Yes, read-only by default |
-| GitHub stars | 1 (a young project; the others below are far more established) |
+| GitHub stars | 2 (a young project; the others below are far more established) |
 
 ## The tools side by side
 
@@ -124,15 +129,15 @@ footer_tagline: "Made with ❤️ in London."
 
 | Tool | Language | Licence | Latest release | Stars |
 | :--- | :--- | :--- | :--- | ---: |
-| corralctl | Go | GPL-3.0 | 0.0.52, 2026-10-13 | 1 |
-| ghorg | Go | Apache-2.0 | 1.11.16, 2026-10-03 | 2,161 |
-| ghq | Go | MIT | 1.11.2, 2026-09-29 | 3,798 |
-| mani | Go | MIT | 0.32.1, 2026-05-15 | 783 |
-| gita | Python | MIT | none on GitHub | 1,956 |
-| git-xargs | Go | Apache-2.0 | 0.1.16, 2025-03-13 | 1,135 |
-| multi-gitter | Go | Apache-2.0 | 0.64.0, 2026-10-22 | 1,247 |
+| corralctl | Go | GPL-3.0 | 0.0.68, 2026-12-27 | 2 |
+| ghorg | Go | Apache-2.0 | 1.11.19, 2026-12-20 | 2,183 |
+| ghq | Go | MIT | 1.12.0, 2026-11-03 | 3,870 |
+| mani | Go | MIT | 0.36.0, 2026-12-18 | 813 |
+| gita | Python | MIT | none on GitHub | 1,980 |
+| git-xargs | Go | Apache-2.0 | 0.1.19, 2026-12-02 | 1,147 |
+| multi-gitter | Go | Apache-2.0 | 0.64.0, 2026-10-22 | 1,258 |
 
-Stars are GitHub's count on 25 October 2026.
+Stars are GitHub's count on 27 December 2026.
 
 ## corralctl or ghorg?
 
@@ -152,8 +157,9 @@ written in Go. They differ in what they protect and what they add:
   Bitbucket, Gitea, and Codeberg and self-hosted Forgejo through its Gitea
   backend) and Sourcehut as well, which corralctl does not.
 - **Layout.** ghorg puts an org's repositories in one directory. corralctl
-  sorts them into Public, Private and Forks, then by language, and adds
-  Finder tags on macOS.
+  sorts them into Public, Private and Forks, then by language, with a
+  directory for each owner or forge if you want one, and adds Finder tags on
+  macOS.
 - **Beyond cloning.** corralctl mirrors the tree out to other forges and
   serves it to AI agents over MCP. ghorg can be triggered by cron or its own
   HTTP server and tracks clone metrics over time.

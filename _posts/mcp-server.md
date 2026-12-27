@@ -5,8 +5,8 @@ title: "MCP server for AI coding agents | Corral"
 description: "corralctl mcp serves your local clones to Claude Code, Cursor, Cline and other MCP clients: read-only by default, sandboxed to one root, with cross-repository symbol and code search."
 keywords: "corralctl mcp, MCP server git repositories, model context protocol workspace, claude code mcp repositories, cross-repository code search"
 author: "Sebastien Rousseau"
-date: "2026-10-25"
-news_publication_date: "2026-10-25"
+date: "2026-12-27"
+news_publication_date: "2026-12-27"
 layout: "page"
 language: "en-GB"
 schema: "page"
@@ -24,7 +24,7 @@ app_os: "macOS, Linux, Windows"
 app_language: "Go"
 repo_url: "https://github.com/sebastienrousseau/corralctl"
 download_url: "https://github.com/sebastienrousseau/corralctl/releases/latest"
-docs_url: "https://doc.corrallib.com/"
+docs_url: "https://docs.corrallib.com/"
 app_license_url: "https://www.gnu.org/licenses/gpl-3.0.html"
 author_type: "Person"
 author_name: "Sebastien Rousseau"
@@ -94,6 +94,20 @@ copyright_url: "https://sebastienrousseau.com/"
 copyright_holder: "Sebastien Rousseau"
 licence_note: "corralctl is free software under the GNU General Public License v3.0."
 footer_tagline: "Made with ❤️ in London."
+nav_install_label: "Install"
+nav_install_href: "getting-started/#install"
+slug_made_with: "made-with-ssg/"
+logo_url: "/logo.svg"
+app_price_currency: "GBP"
+docs_nav: "true"
+cur_mcp: "true"
+crumb_label: "MCP server"
+edit_url: "https://github.com/sebastienrousseau/corrallib.github.io/edit/main/_posts/mcp-server.md"
+issue_url: "https://github.com/sebastienrousseau/corrallib.github.io/issues/new"
+prev_href: "documentation/"
+prev_label: "Command reference"
+next_href: "changelog/"
+next_label: "Changelog"
 ---
 ## What does the MCP server do?
 
@@ -105,7 +119,7 @@ network calls at all.**
 
 ## Which tools does it offer?
 
-Nine read-only tools:
+Eleven read-only tools:
 
 | Tool | Answers |
 | :--- | :--- |
@@ -117,34 +131,54 @@ Nine read-only tools:
 | `corral_find_symbol` | Where a symbol is declared, across every clone |
 | `corral_search_code` | Where text appears, across every clone |
 | `corral_repo_overview` | One repository's shape in a single call |
+| `corral_graph_dependencies` | Which local repositories depend on which |
+| `corral_doctor` | What needs attention in the workspace |
 | `corral_discover_repos` | Repositories on disk that corralctl does not manage yet |
 
-With `--enable-mutations`, four more: `corral_sync_repo`, `corral_clone_repo`,
-`corral_adopt_repo` and, only with `--enable-destructive-mutations` as well,
-`corral_delete_repo`.
+With `--enable-mutations`, six more: `corral_clone_repo`, `corral_sync_repo`,
+`corral_adopt_repo`, `corral_create_worktree`, `corral_release_worktree` and
+`corral_prune_worktrees`. Only with `--enable-destructive-mutations` as well,
+an eighteenth: `corral_delete_repo`.
+
+`corral_find_symbol` covers Go, Python, TypeScript, JavaScript, Rust, C, C++,
+Java, Kotlin, Swift and Protocol Buffers.
+
+## What happens during a long clone?
+
+A client that supports MCP Tasks (protocol 2026-07-28) gets an answer from
+`corral_clone_repo` and `corral_sync_repo` straight away, then follows the work
+and can cancel it. Cancelling stops git and removes what a clone had made so
+far; on Windows, a partial clone has to be removed by hand. Other clients wait
+for the result, as before.
+
+## Can each agent have its own checkout?
+
+Yes. `corral_create_worktree` makes a linked worktree or, with `isolation` set
+to `shared`, a clone with its own hooks, configuration, branches and stash. See
+[separate checkouts](/features/#separate-checkouts-for-agents).
 
 ## How do I add it to Claude Code or Cursor?
 
 Claude Code:
 
 ```bash
-claude mcp add corral -- corralctl mcp
+claude mcp add corral -- corralctl mcp --root ~/Code
 ```
 
-Cursor or Cline, in `mcp.json`:
+Cursor or Cline, in `mcp.json` (`corralctl init` prints this with your own
+path):
 
 ```json
 {
   "mcpServers": {
-    "corral": { "command": "corralctl", "args": ["mcp"] }
+    "corral": { "command": "corralctl", "args": ["mcp", "--root", "/home/me/Code"] }
   }
 }
 ```
 
 A container image, `ghcr.io/sebastienrousseau/corralctl`, runs the same
 server against a read-only mount of your workspace; the
-[README](https://github.com/sebastienrousseau/corralctl#install) has the
-configuration.
+[MCP guide](https://docs.corrallib.com/mcp/) has the configuration.
 
 ## What stops an agent doing damage?
 
@@ -155,8 +189,8 @@ configuration.
   audit log.
 - **A person approves each deletion** over MCP elicitation, unless you pass
   `--no-confirm-deletes` for a workspace you are willing to lose.
-- **Sandboxed paths.** File lookups canonicalise symlinks and block `..`, so
-  an agent cannot read outside the root.
+- **Confined paths and files.** Requests outside the root are refused, no
+  symlink in a repository is followed, and credential files are never served.
 - **Audited.** Every mutation writes an intent record before it runs and a
   completion record after, to `~/.local/state/corral/mutations.log`.
 - **Local by default.** The standard transport is stdio. The HTTP transports

@@ -5,8 +5,8 @@ title: "About Corral and its author, Sebastien Rousseau | Corral"
 description: "Who builds Corral, why corralctl exists, and the facts about the project: its licence, language, releases and where its source and security policy live."
 keywords: "corral author, sebastien rousseau, corralctl project, corralctl licence"
 author: "Sebastien Rousseau"
-date: "2026-10-25"
-news_publication_date: "2026-10-25"
+date: "2026-12-27"
+news_publication_date: "2026-12-27"
 layout: "page"
 language: "en-GB"
 schema: "page"
@@ -24,7 +24,7 @@ app_os: "macOS, Linux, Windows"
 app_language: "Go"
 repo_url: "https://github.com/sebastienrousseau/corralctl"
 download_url: "https://github.com/sebastienrousseau/corralctl/releases/latest"
-docs_url: "https://doc.corrallib.com/"
+docs_url: "https://docs.corrallib.com/"
 app_license_url: "https://www.gnu.org/licenses/gpl-3.0.html"
 author_type: "Person"
 author_name: "Sebastien Rousseau"
@@ -94,6 +94,11 @@ copyright_url: "https://sebastienrousseau.com/"
 copyright_holder: "Sebastien Rousseau"
 licence_note: "corralctl is free software under the GNU General Public License v3.0."
 footer_tagline: "Made with ❤️ in London."
+nav_install_label: "Install"
+nav_install_href: "getting-started/#install"
+slug_made_with: "made-with-ssg/"
+logo_url: "/logo.svg"
+app_price_currency: "GBP"
 ---
 ## Who builds Corral?
 
@@ -114,9 +119,9 @@ several forges, cloned, current and searchable. He is on
 | **First commit** | March 2026 |
 | **Latest release** | [GitHub releases](https://github.com/sebastienrousseau/corralctl/releases/latest) |
 | **Source** | [github.com/sebastienrousseau/corralctl](https://github.com/sebastienrousseau/corralctl) |
-| **Manual** | [doc.corrallib.com](https://doc.corrallib.com/) |
+| **Manual** | [docs.corrallib.com](https://docs.corrallib.com/) |
 | **Security policy** | [SECURITY.md](https://github.com/sebastienrousseau/corralctl/security/policy) |
-| **Independent checks** | OpenSSF Best Practices passing, Scorecard 8.3 (25 October 2026); see [security](/security/#who-else-has-checked-it) |
+| **Independent checks** | OpenSSF Best Practices passing, Scorecard 8.4 (27 December 2026); see [security](/security/#who-else-has-checked-it) |
 
 The project is pre-1.0 and follows semantic versioning. It treats a change to
 what corralctl does to a workspace as breaking even when no flag changes: a

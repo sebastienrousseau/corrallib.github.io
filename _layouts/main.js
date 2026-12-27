@@ -284,3 +284,166 @@
     }
   });
 })();
+
+/*
+ * Install tabs and copy buttons on the command-line home.
+ *
+ * Without scripting every install method is shown, one after another, and
+ * the copy buttons stay hidden: a button that cannot copy is never shown.
+ * With scripting the methods become an ARIA tab set (arrow keys, Home and
+ * End move between tabs) and each command gains a working copy button.
+ */
+(function () {
+  'use strict';
+
+  function ready(fn) {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', fn, { once: true });
+    } else {
+      fn();
+    }
+  }
+
+  function setupTabs(box) {
+    var list = box.querySelector('[role="tablist"]');
+    if (!list) {
+      return;
+    }
+    var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+    var select = function (tab, focus) {
+      tabs.forEach(function (other) {
+        var on = other === tab;
+        var panel = document.getElementById(other.getAttribute('aria-controls'));
+        other.setAttribute('aria-selected', String(on));
+        other.tabIndex = on ? 0 : -1;
+        if (panel) {
+          panel.hidden = !on;
+        }
+      });
+      if (focus) {
+        tab.focus();
+      }
+    };
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () {
+        select(tab, false);
+      });
+      tab.addEventListener('keydown', function (event) {
+        var next = null;
+        if (event.key === 'ArrowRight') {
+          next = tabs[(i + 1) % tabs.length];
+        } else if (event.key === 'ArrowLeft') {
+          next = tabs[(i - 1 + tabs.length) % tabs.length];
+        } else if (event.key === 'Home') {
+          next = tabs[0];
+        } else if (event.key === 'End') {
+          next = tabs[tabs.length - 1];
+        }
+        if (next) {
+          event.preventDefault();
+          select(next, true);
+        }
+      });
+    });
+    list.hidden = false;
+    box.classList.add('is-tabbed');
+    select(tabs[0], false);
+  }
+
+  function commandText(code) {
+    var copy = code.cloneNode(true);
+    Array.prototype.forEach.call(copy.querySelectorAll('.sh-prompt'), function (el) {
+      el.remove();
+    });
+    return copy.textContent.trim();
+  }
+
+  function setupCopy(btn) {
+    var code = document.getElementById(btn.getAttribute('data-copy'));
+    if (!code || !navigator.clipboard) {
+      return;
+    }
+    var label = btn.firstChild ? btn.firstChild.nodeValue : '';
+    var done = btn.getAttribute('data-copied') || label;
+    btn.hidden = false;
+    btn.addEventListener('click', function () {
+      navigator.clipboard.writeText(commandText(code)).then(function () {
+        btn.firstChild.nodeValue = done;
+        window.setTimeout(function () {
+          btn.firstChild.nodeValue = label;
+        }, 2000);
+      }, function () {});
+    });
+  }
+
+  ready(function () {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-tabs]'), setupTabs);
+    Array.prototype.forEach.call(document.querySelectorAll('.sh-copy[data-copy]'), setupCopy);
+  });
+})();
+
+/* lang-switch:start
+   The language selector every theme shares. Source:
+   shared/lang-switch/lang-switch.js; `python3 scripts/lang_switch.py sync`
+   copies it here. The menu is a <details> that works without script; this
+   adds what a disclosure lacks: Escape closes it and returns focus to the
+   toggle, and a click or tap outside closes it. Each entry also takes the
+   page's own same-origin hreflang alternate, so a theme built without the
+   i18n plugin (which rewrites data-lang entries) still links to this page's
+   translation rather than the locale home. When the menu opens it is
+   nudged sideways, if need be, to stay inside the viewport: where the
+   toggle sits in a header row varies by theme and by width. */
+(function langSwitch() {
+  "use strict";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll("details.ap-lang"));
+  if (!boxes.length) return;
+  var alternates = {};
+  document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (link) {
+    var code = (link.getAttribute("hreflang") || "").slice(0, 2).toLowerCase();
+    if (!code || code === "x-" || alternates[code]) return;
+    try {
+      var url = new URL(link.getAttribute("href"), window.location.href);
+      if (url.origin === window.location.origin) alternates[code] = url.pathname + url.search + url.hash;
+    } catch (err) { /* keep the entry's own link */ }
+  });
+  boxes.forEach(function (box) {
+    box.querySelectorAll(".ap-lang-item[data-lang]").forEach(function (item) {
+      var target = alternates[item.getAttribute("data-lang")];
+      if (target) item.setAttribute("href", target);
+    });
+  });
+  function keepInView(box) {
+    var menu = box.querySelector(".ap-lang-menu");
+    if (!menu) return;
+    menu.style.removeProperty("translate");
+    if (!box.open) return;
+    var rect = menu.getBoundingClientRect();
+    var edge = 8;
+    var shift = 0;
+    if (rect.left < edge) shift = edge - rect.left;
+    else if (rect.right > window.innerWidth - edge) shift = window.innerWidth - edge - rect.right;
+    if (shift) menu.style.setProperty("translate", Math.round(shift) + "px 0");
+  }
+  boxes.forEach(function (box) {
+    box.addEventListener("toggle", function () { keepInView(box); });
+  });
+  window.addEventListener("resize", function () { boxes.forEach(keepInView); });
+  document.addEventListener("click", function (event) {
+    boxes.forEach(function (box) {
+      if (box.open && !box.contains(event.target)) box.open = false;
+    });
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Escape") return;
+    boxes.forEach(function (box) {
+      if (!box.open) return;
+      var inside = box.contains(document.activeElement);
+      box.open = false;
+      if (inside) {
+        var toggle = box.querySelector("summary");
+        if (toggle) toggle.focus();
+      }
+    });
+  });
+})();
+/* lang-switch:end */

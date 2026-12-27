@@ -5,8 +5,8 @@ title: "Contributing to corralctl | Corral"
 description: "How to contribute to corralctl: the toolchain you need, the branch and pull-request rules, signed and signed-off commits, and the checks a change must pass."
 keywords: "contribute to corralctl, corralctl development, corralctl pull request"
 author: "Sebastien Rousseau"
-date: "2026-10-25"
-news_publication_date: "2026-10-25"
+date: "2026-12-27"
+news_publication_date: "2026-12-27"
 layout: "page"
 language: "en-GB"
 schema: "page"
@@ -24,7 +24,7 @@ app_os: "macOS, Linux, Windows"
 app_language: "Go"
 repo_url: "https://github.com/sebastienrousseau/corralctl"
 download_url: "https://github.com/sebastienrousseau/corralctl/releases/latest"
-docs_url: "https://doc.corrallib.com/"
+docs_url: "https://docs.corrallib.com/"
 app_license_url: "https://www.gnu.org/licenses/gpl-3.0.html"
 author_type: "Person"
 author_name: "Sebastien Rousseau"
@@ -94,10 +94,16 @@ copyright_url: "https://sebastienrousseau.com/"
 copyright_holder: "Sebastien Rousseau"
 licence_note: "corralctl is free software under the GNU General Public License v3.0."
 footer_tagline: "Made with ❤️ in London."
+nav_install_label: "Install"
+nav_install_href: "getting-started/#install"
+slug_made_with: "made-with-ssg/"
+logo_url: "/logo.svg"
+app_price_currency: "GBP"
 ---
 ## What do I need?
 
-Go 1.26 or newer, Make and Git. `nix develop` gives a shell with every tool
+Make, Git and the Go version named in `go.mod` or newer, except 1.27.0 to
+1.27.2, which carry a standard-library advisory. `nix develop` gives a shell with every tool
 the CI gates use, pinned by the repository's `flake.lock`.
 
 ## How do I make a change?

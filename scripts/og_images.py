@@ -44,15 +44,15 @@ OG_HEIGHT = re.compile(r'(<meta property="og:image:height" content=")[^"]*(")')
 TWITTER_IMAGE = re.compile(r'(<meta name="twitter:image" content=")[^"]*(")')
 
 CARD = """<!doctype html><html><head><meta charset="utf-8"><style>
-html,body{{margin:0;width:{w}px;height:{h}px;background:#111113;color:#fafafa;
+html,body{{margin:0;width:{w}px;height:{h}px;background:#0e0c16;color:#ededfb;
 font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}}
 .card{{box-sizing:border-box;height:100%;padding:72px 80px;display:flex;flex-direction:column;
-border-top:12px solid #fda4af}}
-.brand{{display:flex;align-items:center;gap:20px;font-size:34px;font-weight:600;color:#fda4af}}
+border-top:12px solid #b69cff}}
+.brand{{display:flex;align-items:center;gap:20px;font-size:34px;font-weight:600;color:#b69cff}}
 .brand svg{{width:72px;height:72px}}
 h1{{font-size:68px;line-height:1.1;margin:56px 0 24px;font-weight:700;letter-spacing:-0.02em}}
-p{{font-size:30px;line-height:1.4;margin:0;color:#d4d4d8;max-width:1000px}}
-.url{{margin-top:auto;font-size:26px;color:#a1a1aa}}
+p{{font-size:30px;line-height:1.4;margin:0;color:#d2d0ea;max-width:1000px}}
+.url{{margin-top:auto;font-size:26px;color:#a6a4c4}}
 </style></head><body><div class="card">
 <div class="brand">{logo}<span>Corral</span></div>
 <h1>{title}</h1><p>{description}</p><div class="url">{host}</div>

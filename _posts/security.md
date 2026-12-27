@@ -5,8 +5,8 @@ title: "Security: how corralctl protects your workspace and credentials | Corral
 description: "corralctl's security model: credentials kept out of argv and .git/config, non-interactive git, deletions that refuse unpublished work, a sandboxed MCP server, and signed, reproducible releases."
 keywords: "corralctl security, git credentials safety, MCP server sandbox, cosign signed releases, SLSA provenance"
 author: "Sebastien Rousseau"
-date: "2026-10-25"
-news_publication_date: "2026-10-25"
+date: "2026-12-27"
+news_publication_date: "2026-12-27"
 layout: "page"
 language: "en-GB"
 schema: "page"
@@ -25,7 +25,7 @@ app_os: "macOS, Linux, Windows"
 app_language: "Go"
 repo_url: "https://github.com/sebastienrousseau/corralctl"
 download_url: "https://github.com/sebastienrousseau/corralctl/releases/latest"
-docs_url: "https://doc.corrallib.com/"
+docs_url: "https://docs.corrallib.com/"
 app_license_url: "https://www.gnu.org/licenses/gpl-3.0.html"
 author_type: "Person"
 author_name: "Sebastien Rousseau"
@@ -95,7 +95,29 @@ copyright_url: "https://sebastienrousseau.com/"
 copyright_holder: "Sebastien Rousseau"
 licence_note: "corralctl is free software under the GNU General Public License v3.0."
 footer_tagline: "Made with ❤️ in London."
+nav_install_label: "Install"
+nav_install_href: "getting-started/#install"
+slug_made_with: "made-with-ssg/"
+logo_url: "/logo.svg"
+app_price_currency: "GBP"
+docs_nav: "true"
+cur_security: "true"
+crumb_label: "Security"
+edit_url: "https://github.com/sebastienrousseau/corrallib.github.io/edit/main/_posts/security.md"
+issue_url: "https://github.com/sebastienrousseau/corrallib.github.io/issues/new"
+prev_href: "architecture/"
+prev_label: "How it works"
+next_href: "documentation/"
+next_label: "Command reference"
 ---
+## Which version should I run?
+
+**0.0.68 or newer.** Every earlier version could be made to run a program named
+in a clone's own git configuration, if an attacker could write that file, for
+example through an archive or a shared directory. A plain `git clone` never
+copies it. The details are in the
+[security advisory](https://github.com/sebastienrousseau/corralctl/security/advisories/GHSA-32mg-jg66-g5f7).
+
 ## How are my credentials handled?
 
 - **Never in `argv` or `.git/config`.** The GitHub token is passed to git as
@@ -106,13 +128,24 @@ footer_tagline: "Made with ❤️ in London."
 - **Never prompted for.** Git always runs non-interactively, so an
   unattended run fails instead of hanging on a password prompt.
 
+## Can a repository I cloned run something?
+
+Not through corralctl. Git hooks are switched off while it works, and a clone
+whose own configuration names a program, such as a filter or a credential
+helper, is refused until you trust it.
+
 ## Can corralctl delete my work?
 
-Only clones that pass every check. `prune` and the MCP delete tool refuse any
-clone with working-tree changes, commits on a branch no remote has, stashes,
+Only clones that pass every check can go. `prune` and the MCP delete tool refuse
+any clone with working-tree changes, commits on a branch no remote has, stashes,
 local-only tags, gitignored files such as `.env` or local databases, or
-submodules with unpublished commits, and they name the reason for each
-refusal.
+submodules with unpublished commits, and they name the reason for each refusal.
+Work in the clone's linked worktrees and shared clones counts too.
+
+The decisions behind this are also modelled and proved in Lean 4, and Go tests
+compare the models with the real functions.
+[proofs/README.md](https://github.com/sebastienrousseau/corralctl/blob/main/proofs/README.md)
+says what that covers and what it does not.
 
 ## How is the MCP server contained?
 
@@ -123,7 +156,7 @@ against one sandbox root. The [MCP server page](/mcp-server/) has the detail.
 ## How do I know a release is genuine?
 
 - Releases are signed with **keyless cosign**.
-- Each carries **SLSA build provenance** and a **CycloneDX SBOM**.
+- They carry **SLSA build provenance**, and each archive has an **SPDX SBOM**.
 - Builds use `-trimpath` and a commit-pinned timestamp, so two builds of the
   same commit are byte-identical.
 - Every GitHub Action is pinned by commit SHA, and `govulncheck` runs on
@@ -137,13 +170,13 @@ targets run on every push. corralctl is not enrolled in OSS-Fuzz.
 
 ## Who else has checked it?
 
-These results come from the services themselves, read on 25 October 2026:
+These results come from the services themselves, read on 27 December 2026:
 
 | Check | Result |
 | :--- | :--- |
 | [OpenSSF Best Practices](https://www.bestpractices.dev/projects/13455) | Passing badge |
-| [OpenSSF Scorecard](https://scorecard.dev/viewer/?uri=github.com/sebastienrousseau/corralctl) | 8.3 out of 10 |
-| [Official MCP Registry](https://registry.modelcontextprotocol.io/) | Listed as `io.github.sebastienrousseau/corral` |
+| [OpenSSF Scorecard](https://scorecard.dev/viewer/?uri=github.com/sebastienrousseau/corralctl) | 8.4 out of 10 |
+| [Official MCP Registry](https://registry.modelcontextprotocol.io/) | Listed as `io.github.sebastienrousseau/corralctl` |
 | [Glama MCP directory](https://glama.ai/mcp/servers/sebastienrousseau/corralctl) | Listed |
 
 ## How do I report a vulnerability?
