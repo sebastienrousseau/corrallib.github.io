@@ -5,8 +5,8 @@ title: "Frequently asked questions about corralctl | Corral"
 description: "Answers about corralctl: what it is, which forges it supports, whether it deletes anything, running it unattended, Windows, backups, the MCP server and the licence."
 keywords: "corralctl faq, corralctl questions, does corralctl delete repositories, corralctl windows"
 author: "Sebastien Rousseau"
-date: "2026-10-25"
-news_publication_date: "2026-10-25"
+date: "2026-12-27"
+news_publication_date: "2026-12-27"
 layout: "page"
 language: "en-GB"
 schema: "page"
@@ -25,7 +25,7 @@ app_os: "macOS, Linux, Windows"
 app_language: "Go"
 repo_url: "https://github.com/sebastienrousseau/corralctl"
 download_url: "https://github.com/sebastienrousseau/corralctl/releases/latest"
-docs_url: "https://doc.corrallib.com/"
+docs_url: "https://docs.corrallib.com/"
 app_license_url: "https://www.gnu.org/licenses/gpl-3.0.html"
 author_type: "Person"
 author_name: "Sebastien Rousseau"
@@ -95,6 +95,11 @@ copyright_url: "https://sebastienrousseau.com/"
 copyright_holder: "Sebastien Rousseau"
 licence_note: "corralctl is free software under the GNU General Public License v3.0."
 footer_tagline: "Made with ❤️ in London."
+nav_install_label: "Install"
+nav_install_href: "getting-started/#install"
+slug_made_with: "made-with-ssg/"
+logo_url: "/logo.svg"
+app_price_currency: "GBP"
 ---
 ## What is corralctl?
 
@@ -103,6 +108,14 @@ corralctl is a free, open-source command-line tool and MCP server, written in Go
 ## Which forges does it work with?
 
 GitHub, GitLab, Gitea, Forgejo, Codeberg and Bitbucket. Repositories cloned by hand from any other host still work with the index, the MCP server and symbol lookup.
+
+## I have several accounts or organisations. Can one workspace hold them all?
+
+Yes. Use --layout by-owner, which gives each owner a directory with the usual layout inside. corralctl migrate --layout by-owner moves an existing workspace, after checking every move first.
+
+## Which version should I run?
+
+0.0.68 or newer. Earlier versions have a security problem that 0.0.68 fixes; the security page explains it.
 
 ## Does it delete repositories that were deleted on the forge?
 
@@ -151,6 +164,22 @@ Nothing. corralctl is free software under the GNU General Public License v3.0.
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "GitHub, GitLab, Gitea, Forgejo, Codeberg and Bitbucket. Repositories cloned by hand from any other host still work with the index, the MCP server and symbol lookup."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "I have several accounts or organisations. Can one workspace hold them all?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Use --layout by-owner, which gives each owner a directory with the usual layout inside. corralctl migrate --layout by-owner moves an existing workspace, after checking every move first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which version should I run?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "0.0.68 or newer. Earlier versions have a security problem that 0.0.68 fixes; the security page explains it."
       }
     },
     {

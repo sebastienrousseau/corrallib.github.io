@@ -78,7 +78,7 @@ jobs:
         if: github.ref != 'refs/heads/main'
         run: >-
           python3 scripts/indexnow.py --check
-          https://corrallib-preview.team-rousseau-account.workers.dev
+          https://corrallib-site-preview.team-rousseau-account.workers.dev
           docs https://corrallib.com
 
       - name: Deploy production

@@ -2,18 +2,18 @@
 name: "Corral"
 short_name: "Corral"
 title: "Getting started: install corralctl and organise your repositories | Corral"
-description: "Install corralctl with mise, Homebrew, the AUR, Nix or go install, sign in to GitHub, and clone and organise every repository you own with one command."
+description: "Install corralctl with mise, Homebrew, the AUR, Nix, Go or Docker, then use corralctl init to check your credentials, clone your repositories and connect a coding agent."
 keywords: "install corralctl, corralctl homebrew, corralctl quick start, clone all repositories github"
 author: "Sebastien Rousseau"
-date: "2026-10-25"
-news_publication_date: "2026-10-25"
+date: "2026-12-27"
+news_publication_date: "2026-12-27"
 layout: "page"
 language: "en-GB"
 schema: "page"
 changefreq: "monthly"
 eyebrow: "Getting started"
 headline: "Install corralctl and organise your repositories"
-lead: "You need git 2.30 or newer. Installing takes one command, and so does your first organised workspace."
+lead: "You need git 2.31 or newer. Installing takes one command, and corralctl init walks you to an organised workspace with an agent connected."
 nav_docs: "true"
 brand_name: "Corral"
 form_origin: "https://formspree.io"
@@ -25,7 +25,7 @@ app_os: "macOS, Linux, Windows"
 app_language: "Go"
 repo_url: "https://github.com/sebastienrousseau/corralctl"
 download_url: "https://github.com/sebastienrousseau/corralctl/releases/latest"
-docs_url: "https://doc.corrallib.com/"
+docs_url: "https://docs.corrallib.com/"
 app_license_url: "https://www.gnu.org/licenses/gpl-3.0.html"
 author_type: "Person"
 author_name: "Sebastien Rousseau"
@@ -95,6 +95,18 @@ copyright_url: "https://sebastienrousseau.com/"
 copyright_holder: "Sebastien Rousseau"
 licence_note: "corralctl is free software under the GNU General Public License v3.0."
 footer_tagline: "Made with ❤️ in London."
+nav_install_label: "Install"
+nav_install_href: "getting-started/#install"
+slug_made_with: "made-with-ssg/"
+logo_url: "/logo.svg"
+app_price_currency: "GBP"
+docs_nav: "true"
+cur_start: "true"
+crumb_label: "Getting started"
+edit_url: "https://github.com/sebastienrousseau/corrallib.github.io/edit/main/_posts/getting-started.md"
+issue_url: "https://github.com/sebastienrousseau/corrallib.github.io/issues/new"
+next_href: "examples/"
+next_label: "Examples"
 ---
 ## Install
 
@@ -130,6 +142,12 @@ nix profile install github:sebastienrousseau/corralctl
 go install github.com/sebastienrousseau/corralctl/cmd/corralctl@latest
 ```
 
+**Docker**
+
+```bash
+docker pull ghcr.io/sebastienrousseau/corralctl:latest
+```
+
 A binary built with `go install` reports its version as `dev`; use a release
 build if you need `--version`. On Linux you can also install the `.deb` or
 `.rpm` packages attached to each
@@ -141,13 +159,45 @@ build if you need `--version`. On Linux you can also install the `.deb` or
 # Sign in to the GitHub CLI once (or set GITHUB_TOKEN)
 gh auth login
 
-# Clone and organise every repository you own
-corralctl clone my-username
+# Check credentials and preview the first run: this changes nothing
+corralctl init my-username
+
+# Create the workspace and clone into it
+corralctl init my-username --yes
 ```
 
 Clones land under `~/Code` by default, in `Public/`, `Private/` and `Forks/`,
-then by language. Run the same command again later and it only clones what is
-new and pulls what changed.
+then by language. `init` ends by printing the command that connects a coding
+agent, which for Claude Code is:
+
+```bash
+claude mcp add corral -- corralctl mcp --root ~/Code
+```
+
+Later, `corralctl clone my-username` clones only what is new and pulls only
+what changed.
+
+## If you already have clones
+
+Point `corralctl mcp --root` at the directory they are in; they do not have to
+move. There are guides for coming from
+[ghq](https://github.com/sebastienrousseau/corralctl/blob/main/docs/migrating/from-ghq.md),
+[a clone script](https://github.com/sebastienrousseau/corralctl/blob/main/docs/migrating/from-a-script.md),
+[a code index](https://github.com/sebastienrousseau/corralctl/blob/main/docs/migrating/from-a-code-index.md)
+and
+[an unsorted directory](https://github.com/sebastienrousseau/corralctl/blob/main/docs/migrating/from-an-unsorted-directory.md).
+
+## If you have several accounts or organisations
+
+Give each its own directory with `--layout by-owner`:
+
+```bash
+corralctl clone my-username --layout by-owner
+corralctl clone my-company
+```
+
+The second command follows the layout it finds. A workspace that already uses
+the default layout can be [moved to it](/features/#several-owners-or-forges).
 
 ## What to run next
 
@@ -155,6 +205,7 @@ new and pulls what changed.
 | :--- | :--- |
 | `corralctl plan <owner>` | Preview a run without touching disk |
 | `corralctl status` | Inventory the clones and their state |
+| `corralctl search <pattern>` | Search file contents in every clone |
 | `corralctl exec "<cmd>"` | Run a command in every clone |
 | `corralctl sync --to <forge>` | Mirror the tree to another forge |
 | `corralctl prune <owner>` | Remove clones gone upstream, refusing unpublished work |

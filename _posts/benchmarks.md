@@ -2,18 +2,18 @@
 name: "Corral"
 short_name: "Corral"
 title: "Performance: what makes corralctl fast, and what was measured | Corral"
-description: "The performance figures published for corralctl, how they were measured, and the settings that change how long a run takes."
+description: "What corralctl's common operations cost, how that was measured, how often its lookups are right, and the settings that change how long a run takes."
 keywords: "corralctl performance, fast git clone many repositories, cross-repository symbol lookup speed"
 author: "Sebastien Rousseau"
-date: "2026-10-25"
-news_publication_date: "2026-10-25"
+date: "2026-12-27"
+news_publication_date: "2026-12-27"
 layout: "page"
 language: "en-GB"
 schema: "page"
 changefreq: "monthly"
 eyebrow: "Performance"
 headline: "What makes corralctl fast"
-lead: "Two figures are published, with how they were obtained. There is no wider benchmark suite yet, so this page claims nothing more."
+lead: "Eight operations are measured, on a named machine and commit, and the comparison is repeated every week. This page claims nothing more."
 brand_name: "Corral"
 form_origin: "https://formspree.io"
 app_id: "corralctl"
@@ -24,7 +24,7 @@ app_os: "macOS, Linux, Windows"
 app_language: "Go"
 repo_url: "https://github.com/sebastienrousseau/corralctl"
 download_url: "https://github.com/sebastienrousseau/corralctl/releases/latest"
-docs_url: "https://doc.corrallib.com/"
+docs_url: "https://docs.corrallib.com/"
 app_license_url: "https://www.gnu.org/licenses/gpl-3.0.html"
 author_type: "Person"
 author_name: "Sebastien Rousseau"
@@ -94,25 +94,62 @@ copyright_url: "https://sebastienrousseau.com/"
 copyright_holder: "Sebastien Rousseau"
 licence_note: "corralctl is free software under the GNU General Public License v3.0."
 footer_tagline: "Made with ❤️ in London."
+nav_install_label: "Install"
+nav_install_href: "getting-started/#install"
+slug_made_with: "made-with-ssg/"
+logo_url: "/logo.svg"
+app_price_currency: "GBP"
+docs_nav: "true"
+cur_benchmarks: "true"
+crumb_label: "Performance"
+edit_url: "https://github.com/sebastienrousseau/corrallib.github.io/edit/main/_posts/benchmarks.md"
+issue_url: "https://github.com/sebastienrousseau/corrallib.github.io/issues/new"
+prev_href: "examples/"
+prev_label: "Examples"
+next_href: "architecture/"
+next_label: "How it works"
 ---
 ## What has been measured?
 
-- **Cross-repository symbol lookup: 6.9 s to 1.3 s** on a real
-  187-repository workspace. Most of the gain came from searching repositories
-  concurrently instead of one after another; the rest from caching extracted
-  symbols under `$XDG_CACHE_HOME/corral/symbols`.
-- **Smart syncing: 10 to 50 times faster syncs**, as stated in the project
-  README, from skipping `git pull` for every clone whose forge reports no new
-  push. The saving depends on how many of your repositories changed since the
-  last run.
+| Operation | Time |
+| :--- | ---: |
+| Check one path against the sandbox | 4.5 µs |
+| Find one repository in a scanned workspace | 5.6 µs |
+| Scan a workspace of 10 repositories | 88.6 µs |
+| Find a symbol, extraction cached | 571.9 µs |
+| Scan a workspace of 100 repositories | 611.1 µs |
+| Scan a workspace of 1,000 repositories | 5.8 ms |
+| Find a symbol, nothing cached | 8.2 ms |
+| Search all code for text that is absent | 13.2 ms |
+
+Measured on 26 December 2026 with Go 1.27.5 on an AMD Ryzen AI 9 HX 370
+running Linux: the fastest of five runs. The workspaces are synthetic, so read
+these as the cost of the code and not of your disk. Another machine gives other
+numbers.
+[docs/performance.md](https://github.com/sebastienrousseau/corralctl/blob/main/docs/performance.md)
+has the memory figures as well.
+
+## How is it kept fast?
+
+Every week, a workflow times the last release and the current code on one
+machine, and fails when an operation is more than 25% slower. The size of the
+Linux binary has a budget too.
+
+## How often are lookups right?
+
+Each release publishes `eval-report.json`, which says how often symbol lookup
+and search found the right thing on a fixed set of questions. For
+[0.0.68](https://github.com/sebastienrousseau/corralctl/releases/tag/v0.0.68),
+precision and recall were both 1.000 on that set.
 
 ## What changes how long a run takes?
 
 | Setting | Effect |
 | :--- | :--- |
-| `--concurrency` | More workers clone and pull at once; the default is 1 |
+| `--concurrency` | More workers clone and pull at once; the default is 4 to 8, by CPU count |
 | `--no-sync` | Skips pulls entirely, for a clone-only run |
 | `--clone-depth` | Shallow clones transfer less history |
+| `--blobless` | Fetches file contents only when they are first needed |
 | `--api-request-timeout` | Caps a single forge API request (30 s by default) |
 
 Listing an owner's repositories is already concurrent: after the first page,

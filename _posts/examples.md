@@ -5,8 +5,8 @@ title: "Examples: forges, profiles, exec, mirroring and JSON output | Corral"
 description: "Copy-paste corralctl commands for GitLab, Codeberg and self-hosted Gitea, multi-owner profiles, running a command in every clone, mirroring with a dry run, and machine-readable output."
 keywords: "corralctl examples, clone gitlab group, clone codeberg repositories, git exec all repos, mirror github to gitlab"
 author: "Sebastien Rousseau"
-date: "2026-10-25"
-news_publication_date: "2026-10-25"
+date: "2026-12-27"
+news_publication_date: "2026-12-27"
 layout: "page"
 language: "en-GB"
 schema: "page"
@@ -25,7 +25,7 @@ app_os: "macOS, Linux, Windows"
 app_language: "Go"
 repo_url: "https://github.com/sebastienrousseau/corralctl"
 download_url: "https://github.com/sebastienrousseau/corralctl/releases/latest"
-docs_url: "https://doc.corrallib.com/"
+docs_url: "https://docs.corrallib.com/"
 app_license_url: "https://www.gnu.org/licenses/gpl-3.0.html"
 author_type: "Person"
 author_name: "Sebastien Rousseau"
@@ -95,7 +95,28 @@ copyright_url: "https://sebastienrousseau.com/"
 copyright_holder: "Sebastien Rousseau"
 licence_note: "corralctl is free software under the GNU General Public License v3.0."
 footer_tagline: "Made with ❤️ in London."
+nav_install_label: "Install"
+nav_install_href: "getting-started/#install"
+slug_made_with: "made-with-ssg/"
+logo_url: "/logo.svg"
+app_price_currency: "GBP"
+docs_nav: "true"
+cur_examples: "true"
+crumb_label: "Examples"
+edit_url: "https://github.com/sebastienrousseau/corrallib.github.io/edit/main/_posts/examples.md"
+issue_url: "https://github.com/sebastienrousseau/corrallib.github.io/issues/new"
+prev_href: "getting-started/"
+prev_label: "Getting started"
+next_href: "benchmarks/"
+next_label: "Performance"
 ---
+## Set up a workspace
+
+```bash
+corralctl init my-username        # preview, changes nothing
+corralctl init my-username --yes  # create it and clone
+```
+
 ## Clone from forges other than GitHub
 
 ```bash
@@ -126,14 +147,36 @@ corralctl sync --to gitlab --to gitea@https://git.example.com --dry-run
 corralctl sync --to gitlab --to gitea@https://git.example.com
 ```
 
-## Keep your existing folder structure
+## Keep several owners apart
 
 ```bash
-corralctl my-org --layout "OWNER/NAME"
+corralctl migrate --layout by-owner --dry-run
+corralctl migrate --layout by-owner --yes
+corralctl clone my-company
 ```
 
-`OWNER` and `NAME` stand for the `.Owner` and `.Name` template placeholders;
-the [features page](/features/#organised-layout) lists them all.
+## Use your own folder structure
+
+```bash
+corralctl clone my-org --layout '{{.Owner}}/{{.Name}}'
+```
+
+The [features page](/features/#organised-layout) lists every placeholder.
+
+## Give an agent its own checkout
+
+```bash
+corralctl worktree create my-tool feat/parser --isolation shared
+corralctl worktree list
+```
+
+## Triage Dependabot across an owner
+
+```bash
+corralctl deps inventory my-org
+corralctl deps plan my-org
+corralctl deps apply my-org   # a dry run, unless you add --live
+```
 
 ## Machine-readable results
 

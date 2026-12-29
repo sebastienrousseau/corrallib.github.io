@@ -5,8 +5,8 @@ title: "Command reference: corralctl commands and flags | Corral"
 description: "Every corralctl subcommand, the flags that change what a run does, sync options, multi-owner profiles, and where the full manual and Go API reference live."
 keywords: "corralctl commands, corralctl flags, corralctl sync options, corralctl profiles, corralctl manual"
 author: "Sebastien Rousseau"
-date: "2026-10-25"
-news_publication_date: "2026-10-25"
+date: "2026-12-27"
+news_publication_date: "2026-12-27"
 layout: "page"
 language: "en-GB"
 schema: "page"
@@ -25,7 +25,7 @@ app_os: "macOS, Linux, Windows"
 app_language: "Go"
 repo_url: "https://github.com/sebastienrousseau/corralctl"
 download_url: "https://github.com/sebastienrousseau/corralctl/releases/latest"
-docs_url: "https://doc.corrallib.com/"
+docs_url: "https://docs.corrallib.com/"
 app_license_url: "https://www.gnu.org/licenses/gpl-3.0.html"
 author_type: "Person"
 author_name: "Sebastien Rousseau"
@@ -95,11 +95,26 @@ copyright_url: "https://sebastienrousseau.com/"
 copyright_holder: "Sebastien Rousseau"
 licence_note: "corralctl is free software under the GNU General Public License v3.0."
 footer_tagline: "Made with ❤️ in London."
+nav_install_label: "Install"
+nav_install_href: "getting-started/#install"
+slug_made_with: "made-with-ssg/"
+logo_url: "/logo.svg"
+app_price_currency: "GBP"
+docs_nav: "true"
+cur_reference: "true"
+crumb_label: "Command reference"
+edit_url: "https://github.com/sebastienrousseau/corrallib.github.io/edit/main/_posts/documentation.md"
+issue_url: "https://github.com/sebastienrousseau/corrallib.github.io/issues/new"
+prev_href: "security/"
+prev_label: "Security"
+next_href: "mcp-server/"
+next_label: "MCP server"
 ---
 ## Commands
 
 | Command | Does |
 | :--- | :--- |
+| `corralctl init [owner]` | Check credentials, choose a workspace and print how to connect an agent |
 | `corralctl clone <owner>` | Clone what is missing and pull what is stale, into the organised layout |
 | `corralctl plan <owner>` | Preview that reconciliation without touching disk |
 | `corralctl status` | Inventory local clones and their state |
@@ -108,7 +123,14 @@ footer_tagline: "Made with ❤️ in London."
 | `corralctl adopt <dir>` | Find untracked local repositories and link them to a forge |
 | `corralctl exec "<cmd>"` | Run a command across every clone |
 | `corralctl sync --to <forge>` | Mirror the organised tree to other forges |
+| `corralctl migrate` | Move the clones to another layout |
+| `corralctl search <pattern>` | Search file contents in every clone |
+| `corralctl graph` | Show which local repositories depend on which |
+| `corralctl worktree` | Create, list and remove separate checkouts |
+| `corralctl branch` | Manage a branch across many repositories |
+| `corralctl deps` | Triage open Dependabot pull requests across an owner |
 | `corralctl profile <name>` | Run a saved multi-owner profile |
+| `corralctl config` | Validate, print or create the configuration |
 | `corralctl mcp` | Serve the workspace to AI agents |
 
 `corralctl <owner>` on its own is the same as `corralctl clone <owner>`.
@@ -118,7 +140,8 @@ footer_tagline: "Made with ❤️ in London."
 | Flag | Default | Effect |
 | :--- | :--- | :--- |
 | `--base-dir` | `$HOME/Code` | Root directory for clones |
-| `--concurrency`, `-c` | `1` | Number of workers |
+| `--concurrency`, `-c` | `4` to `8` | Number of workers; the default follows the machine's CPU count |
+| `--layout` | | `by-owner`, `by-forge`, or a path template |
 | `--dry-run`, `-n` | off | Show what would happen, change nothing |
 | `--protocol`, `-p` | `https` | Clone over `https` or `ssh` |
 | `--forge` | `github` | `gitlab`, `gitea`, `forgejo`, `codeberg` or `bitbucket` |
@@ -126,6 +149,10 @@ footer_tagline: "Made with ❤️ in London."
 | `--languages` | | Comma-separated languages to include |
 | `--include-forks` | on | Include forks, under `Forks/` |
 | `--include-archived` | on | Include archived repositories |
+| `--blobless` | off | Fetch file contents only when they are first needed |
+| `--full-clone` | on | Download every file; pass it to keep this when `--blobless` becomes the default |
+| `--workspace-manifest` | off | Write `CORRAL.md`, a list of the workspace for agents |
+| `--orphans` | off | Report clones that no longer exist on the forge |
 | `--no-sync` / `--force-sync` | off | Never pull, or always pull |
 | `--interactive`, `-i` | off | Pick repositories in the terminal dashboard |
 | `--output` | `text` | `text`, `json` or `ndjson` |
@@ -146,11 +173,12 @@ prefix.
 Profiles live in `~/.config/corral/config.json` and run with
 `corralctl profile <name>`. A profile sets its owners, base directory,
 concurrency and, if needed, its own forge, so one config covers owners on
-several hosts.
+several hosts. A profile with several owners starts a new workspace with the
+`by-owner` layout.
 
 ## Full documentation
 
-- **User manual:** [doc.corrallib.com](https://doc.corrallib.com/)
+- **User manual:** [docs.corrallib.com](https://docs.corrallib.com/)
 - **Man pages:** `man corralctl`, and one per subcommand such as `man corralctl-mcp`
 - **Go package reference:** [pkg.go.dev](https://pkg.go.dev/github.com/sebastienrousseau/corralctl)
 - **Source and README:** [GitHub](https://github.com/sebastienrousseau/corralctl)
