@@ -7,6 +7,12 @@ tagged and are recorded in pull requests #1 to #5.
 
 ## [Unreleased]
 
+### Changed
+
+- The Cloudflare Workers say what they are: `corrallib` is now
+  `corrallib-site` and `corrallib-preview` is now `corrallib-site-preview`.
+  The route and the site are unchanged.
+
 ## [0.0.68] - 2026-12-27
 
 There was no 0.0.67 of this site; it goes from 0.0.66 to 0.0.68.
